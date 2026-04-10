@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.zerock.mapper.ReplyMapper">
+  
+  <insert id="insert">
+    INSERT INTO reply (bno, replyText, replyer, replydate, updatedate, delflag)
+    VALUES (#{bno}, #{replyText}, #{replyer}, NOW(), NOW(), false)
+  </insert>
+
+  <select id="read" resultType="org.zerock.dto.ReplyDTO">
+    SELECT * FROM reply WHERE rno = #{rno}
+  </select>
+
+  <update id="delete">
+    UPDATE reply SET delflag = true WHERE rno = #{rno}
+  </update>
+
+  <update id="update">
+    UPDATE reply 
+    SET replyText = #{replyText}, updatedate = NOW() 
+    WHERE rno = #{rno}
+  </update>
+
+  <select id="listOfBoard" resultType="org.zerock.dto.ReplyDTO">
+    SELECT rno, bno, replyText, replyer, replydate, updatedate, delflag
+    FROM reply
+    WHERE bno = #{bno} 
+      AND delflag = false
+    ORDER BY rno ASC
+    LIMIT #{size} OFFSET #{skip}
+  </select>
+
+  <select id="countOfBoard" resultType="int">
+    SELECT COUNT(rno) 
+    FROM reply 
+    WHERE bno = #{bno} 
+      AND delflag = false
+  </select>
+  
+</mapper>

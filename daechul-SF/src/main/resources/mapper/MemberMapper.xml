@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.zerock.mapper.MemberMapper">
+
+    <select id="selectAllMembers" resultType="org.zerock.dto.MemberDTO">
+        SELECT * FROM members ORDER BY regdate DESC
+    </select>
+
+    <select id="getMember" resultType="org.zerock.dto.MemberDTO">
+        SELECT * FROM members WHERE id = #{id}
+    </select>
+    
+    <select id="confirmID" resultType="int">
+        SELECT count(*) FROM members WHERE id = #{id}
+    </select>
+
+    <insert id="insertMember">
+        INSERT INTO members (id, password, name, email, role, phone, enabled) 
+        VALUES (#{id}, #{password}, #{name}, #{email}, #{role}, #{phone}, true)
+    </insert>
+
+    <insert id="insertMemberRole">
+        INSERT INTO member_roles (id, role) VALUES (#{id}, #{role})
+    </insert>
+
+    <update id="updateMember">
+        UPDATE members SET email=#{email}, phone=#{phone} WHERE id=#{id}
+    </update>
+    
+    <update id="updatePassword">
+        UPDATE members SET password=#{password} WHERE id=#{id}
+    </update>
+
+    <delete id="deleteMember">
+        DELETE FROM members WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteMemberRoles">
+        DELETE FROM member_roles WHERE id = #{id}
+    </delete>
+
+</mapper>
